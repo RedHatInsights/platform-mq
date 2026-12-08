@@ -85,9 +85,11 @@ objects:
         secretName: ${AUTH_CLIENT_SECRET_NAME}
         password: ${AUTH_CLIENT_SECRET_KEY}
     config:
-      group.id: connect-cluster
-      offset.storage.topic: platform-connect-cluster-offsets
-      config.storage.topic: platform-connect-cluster-configs
-      status.storage.topic: platform-connect-cluster-status
       config.providers: secrets
       config.providers.secrets.class: io.strimzi.kafka.KubernetesSecretConfigProvider
+      key.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+    groupId: connect-cluster
+    offsetStorageTopic: platform-connect-cluster-offsets
+    configStorageTopic: platform-connect-cluster-configs
+    statusStorageTopic: platform-connect-cluster-status
