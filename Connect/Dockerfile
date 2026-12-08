@@ -1,4 +1,4 @@
-FROM registry.redhat.io/amq-streams/kafka-38-rhel9:2.9.4-29
+FROM registry.redhat.io/amq-streams/kafka-42-rhel9:3.2.2
 
 USER root:root
 
